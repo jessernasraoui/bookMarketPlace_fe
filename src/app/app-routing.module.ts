@@ -5,13 +5,15 @@ const routes: Routes = [
   {
     path: 'navbar',
     loadComponent: () =>
-      import('./Navbar/navbar/navbar.component').then((m) => m.NavbarComponent),
+      import('./shared/components/navbar/navbar.component').then((m) => m.NavbarComponent),
   },
   {
     path: 'footer',
     loadComponent: () =>
-      import('./Footer/footer/footer.component').then((m) => m.FooterComponent),
+      import('./shared/components/footer/footer.component').then((m) => m.FooterComponent),
   },
+  { path: 'book', loadChildren: () => import('./features/book/book.module').then(m => m.BookModule) },
+  { path: 'auth', loadChildren: () => import('./features/auth/auth.module').then(m => m.AuthModule) },
 ];
 
 @NgModule({
